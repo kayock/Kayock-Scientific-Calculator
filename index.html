@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offline Scientific / Programmer Calculator</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1rem; }
+  section { margin-bottom: 1.5rem; }
+  input, button, select { font: inherit; padding: 0.25rem; }
+  .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+  output { font-family: ui-monospace, monospace; }
+  #convKeys { border: 1px solid #ccc; padding: 0.5rem; }
+</style>
+</head>
+<body>
+<h1>Offline Scientific / Programmer Calculator</h1>
+
+<section id="calc">
+  <h2>Scientific</h2>
+  <div class="row">
+    <label>Angle mode
+      <select id="angleMode"><option value="rad">rad</option><option value="deg">deg</option></select>
+    </label>
+    <input id="expr" size="40" placeholder="e.g. sin(pi/2) + 2^3">
+    <button id="evalBtn">Evaluate</button>
+  </div>
+  <div class="row"><output id="result"></output></div>
+</section>
+
+<section id="conv">
+  <h2>Programmer / Converter</h2>
+  <div class="row">
+    <label>From
+      <select id="fromBase">
+        <option value="2">binary</option>
+        <option value="8">octal</option>
+        <option value="10">decimal</option>
+        <option value="16">hex</option>
+      </select>
+    </label>
+    <input id="convInput" size="24" placeholder="value">
+    <button id="convBtn">Convert</button>
+  </div>
+  <div class="row">
+    <label>To
+      <select id="toBase">
+        <option value="2">binary</option>
+        <option value="8">octal</option>
+        <option value="10" selected>decimal</option>
+        <option value="16">hex</option>
+      </select>
+    </label>
+    <output id="convResult"></output>
+  </div>
+  <div id="convKeys" aria-hidden="true">converter keys: 0 1 2 3 4 5 6 7 8 9 a b c d e f -</div>
+</section>
+
+<section id="text">
+  <h2>UTF-8 Text</h2>
+  <div class="row">
+    <label>Byte format <select id="byteFormat"><option value="16">Hex</option><option value="2">Binary</option><option value="10">Decimal</option></select></label>
+    <input id="textInput" size="40" placeholder="text">
+    <button id="encBtn">Encode</button>
+    <button id="decBtn">Decode</button>
+  </div>
+  <div class="row"><output id="textResult"></output></div>
+</section>
+
+<script src="calculator.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+
+  $('evalBtn').addEventListener('click', () => {
+    try {
+      const v = window.calc.evaluate($('expr').value, $('angleMode').value);
+      $('result').value = String(v);
+    } catch (e) {
+      $('result').value = 'Error: ' + e.message;
+    }
+  });
+
+  $('convBtn').addEventListener('click', () => {
+    try {
+      const v = window.calc.convertNumber($('convInput').value, Number($('fromBase').value), Number($('toBase').value));
+      $('convResult').value = v;
+    } catch (e) {
+      $('convResult').value = 'Error: ' + e.message;
+    }
+  });
+
+  $('encBtn').addEventListener('click', () => {
+    try {
+      $('textResult').value = window.calc.convertText($('textInput').value, 'encode').map(b => b.toString(Number($('byteFormat').value)).padStart($('byteFormat').value === '2' ? 8 : $('byteFormat').value === '16' ? 2 : 1, '0')).join(' ');
+    } catch (e) { $('textResult').value = 'Error: ' + e.message; }
+  });
+
+  $('decBtn').addEventListener('click', () => {
+    try {
+      const raw = $('textInput').value.trim();
+      const base = Number($('byteFormat').value);
+      const pattern = base === 16 ? /^[0-9a-fA-F]{2}$/ : base === 2 ? /^[01]{8}$/ : /^\d{1,3}$/;
+      const parts = raw ? raw.split(/\s+/) : [];
+      if (parts.some(p => !pattern.test(p))) throw new Error('Invalid encoded byte');
+      const bytes = parts.map(p => parseInt(p, base));
+      $('textResult').value = window.calc.convertText(bytes, 'decode');
+    } catch (e) { $('textResult').value = 'Error: ' + e.message; }
+  });
+})();
+</script>
+</body>
+</html>
