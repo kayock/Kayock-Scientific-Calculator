@@ -2,112 +2,195 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Offline Scientific / Programmer Calculator</title>
-<style>
-  body { font-family: system-ui, sans-serif; margin: 1rem; }
-  section { margin-bottom: 1.5rem; }
-  input, button, select { font: inherit; padding: 0.25rem; }
-  .row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
-  output { font-family: ui-monospace, monospace; }
-  #convKeys { border: 1px solid #ccc; padding: 0.5rem; }
-</style>
+<title>Kayock Calculator v1.1.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<h1>Offline Scientific / Programmer Calculator</h1>
+<header>
+  <h1>Kayock Calculator <span class="version">v1.1.0</span></h1>
+</header>
 
-<section id="calc">
-  <h2>Scientific</h2>
-  <div class="row">
-    <label>Angle mode
-      <select id="angleMode"><option value="rad">rad</option><option value="deg">deg</option></select>
-    </label>
-    <input id="expr" size="40" placeholder="e.g. sin(pi/2) + 2^3">
-    <button id="evalBtn">Evaluate</button>
-  </div>
-  <div class="row"><output id="result"></output></div>
-</section>
+<main>
+  <!-- Scientific Calculator Section -->
+  <section id="calc" class="section">
+    <h2>Scientific Calculator</h2>
+    
+    <div class="display-row">
+      <output id="result" class="display" aria-label="Calculator result">0</output>
+    </div>
+    
+    <div class="memory-row">
+      <button id="mcBtn" class="mem-btn" aria-label="Memory Clear">MC</button>
+      <button id="mrBtn" class="mem-btn" aria-label="Memory Recall">MR</button>
+      <button id="mplusBtn" class="mem-btn" aria-label="Memory Add">M+</button>
+      <button id="mminusBtn" class="mem-btn" aria-label="Memory Subtract">M-</button>
+    </div>
 
-<section id="conv">
-  <h2>Programmer / Converter</h2>
-  <div class="row">
-    <label>From
-      <select id="fromBase">
-        <option value="2">binary</option>
-        <option value="8">octal</option>
-        <option value="10">decimal</option>
-        <option value="16">hex</option>
+    <div class="angle-mode-row">
+      <label for="angleMode">Angle Mode:</label>
+      <select id="angleMode" class="select">
+        <option value="rad">Radians</option>
+        <option value="deg">Degrees</option>
       </select>
-    </label>
-    <input id="convInput" size="24" placeholder="value">
-    <button id="convBtn">Convert</button>
-  </div>
-  <div class="row">
-    <label>To
-      <select id="toBase">
-        <option value="2">binary</option>
-        <option value="8">octal</option>
-        <option value="10" selected>decimal</option>
-        <option value="16">hex</option>
-      </select>
-    </label>
-    <output id="convResult"></output>
-  </div>
-  <div id="convKeys" aria-hidden="true">converter keys: 0 1 2 3 4 5 6 7 8 9 a b c d e f -</div>
-</section>
+    </div>
 
-<section id="text">
-  <h2>UTF-8 Text</h2>
-  <div class="row">
-    <label>Byte format <select id="byteFormat"><option value="16">Hex</option><option value="2">Binary</option><option value="10">Decimal</option></select></label>
-    <input id="textInput" size="40" placeholder="text">
-    <button id="encBtn">Encode</button>
-    <button id="decBtn">Decode</button>
-  </div>
-  <div class="row"><output id="textResult"></output></div>
-</section>
+    <div class="input-row">
+      <input id="expr" type="text" class="input" size="40" placeholder="Enter expression (e.g., sin(pi/2) + 2^3)" aria-label="Calculator expression">
+      <button id="evalBtn" class="btn-primary">Evaluate</button>
+    </div>
+
+    <div class="history-row">
+      <div id="history" class="history" aria-label="Calculation history"></div>
+    </div>
+  </section>
+
+  <!-- Number Base Display Section -->
+  <section id="baseDisplay" class="section">
+    <h2>Number Base Display</h2>
+    <div class="base-display-row">
+      <div class="base-display">
+        <label>Binary:</label>
+        <output id="binDisplay" class="base-output" aria-label="Binary display"></output>
+        <button class="copy-btn" data-target="binDisplay" aria-label="Copy binary">📋</button>
+      </div>
+      <div class="base-display">
+        <label>Octal:</label>
+        <output id="octDisplay" class="base-output" aria-label="Octal display"></output>
+        <button class="copy-btn" data-target="octDisplay" aria-label="Copy octal">📋</button>
+      </div>
+      <div class="base-display">
+        <label>Decimal:</label>
+        <output id="decDisplay" class="base-output" aria-label="Decimal display"></output>
+        <button class="copy-btn" data-target="decDisplay" aria-label="Copy decimal">📋</button>
+      </div>
+      <div class="base-display">
+        <label>Hex:</label>
+        <output id="hexDisplay" class="base-output" aria-label="Hexadecimal display"></output>
+        <button class="copy-btn" data-target="hexDisplay" aria-label="Copy hexadecimal">📋</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programmer Converter Section -->
+  <section id="conv" class="section">
+    <h2>Programmer Converter</h2>
+    
+    <div class="row">
+      <label for="fromBase">From:</label>
+      <select id="fromBase" class="select">
+        <option value="2">Binary</option>
+        <option value="8">Octal</option>
+        <option value="10">Decimal</option>
+        <option value="16">Hex</option>
+      </select>
+      <input id="convInput" type="text" class="input" size="24" placeholder="Enter value" aria-label="Converter input">
+      <button id="convBtn" class="btn-secondary">Convert</button>
+    </div>
+
+    <div class="row">
+      <label for="toBase">To:</label>
+      <select id="toBase" class="select">
+        <option value="2">Binary</option>
+        <option value="8">Octal</option>
+        <option value="10" selected>Decimal</option>
+        <option value="16">Hex</option>
+      </select>
+      <output id="convResult" class="output" aria-label="Conversion result"></output>
+    </div>
+
+    <div id="convKeys" class="converter-keys" aria-hidden="true">
+      Converter keys: 0 1 2 3 4 5 6 7 8 9 a b c d e f -
+    </div>
+  </section>
+
+  <!-- UTF-8 Text Encoder/Decoder Section -->
+  <section id="text" class="section">
+    <h2>UTF-8 Text Encoder/Decoder</h2>
+    
+    <div class="row">
+      <label for="byteFormat">Byte Format:</label>
+      <select id="byteFormat" class="select">
+        <option value="16">Hex</option>
+        <option value="2">Binary</option>
+        <option value="10">Decimal</option>
+      </select>
+      <input id="textInput" type="text" class="input" size="40" placeholder="Enter text or bytes" aria-label="Text input for encoding/decoding">
+      <button id="encBtn" class="btn-secondary">Encode</button>
+      <button id="decBtn" class="btn-secondary">Decode</button>
+    </div>
+
+    <div class="row">
+      <output id="textResult" class="output" aria-label="Text conversion result"></output>
+    </div>
+
+    <div class="copy-controls" id="textCopyControls" aria-label="Text copy controls">
+      <button id="copyTextBtn" class="copy-btn-large">📋 Copy Result</button>
+    </div>
+  </section>
+
+  <!-- Keypad Section -->
+  <section id="keypad" class="section">
+    <h2>Keypad</h2>
+    <div class="keypad" role="group" aria-label="Calculator keypad">
+      <div class="keypad-row">
+        <button class="key func" data-key="sin">sin</button>
+        <button class="key func" data-key="cos">cos</button>
+        <button class="key func" data-key="tan">tan</button>
+        <button class="key func" data-key="asin">asin</button>
+        <button class="key func" data-key="acos">acos</button>
+        <button class="key func" data-key="atan">atan</button>
+      </div>
+      <div class="keypad-row">
+        <button class="key func" data-key="sqrt">√</button>
+        <button class="key func" data-key="ln">ln</button>
+        <button class="key func" data-key="log">log</button>
+        <button class="key func" data-key="abs">abs</button>
+        <button class="key" data-key="(">(</button>
+        <button class="key" data-key=")">(</button>
+      </div>
+      <div class="keypad-row">
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key op" data-key="/">÷</button>
+        <button class="key func" data-key="pi">π</button>
+      </div>
+      <div class="keypad-row">
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key op" data-key="*">×</button>
+        <button class="key" data-key="e">e</button>
+      </div>
+      <div class="keypad-row">
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key op" data-key="-">−</button>
+        <button class="key func" data-key="x2">x²</button>
+      </div>
+      <div class="keypad-row">
+        <button class="key" data-key="0">0</button>
+        <button class="key" data-key=".">.</button>
+        <button class="key op" data-key="+">+</button>
+        <button class="key op" data-key="^">^</button>
+        <button class="key func" data-key="1/x">1/x</button>
+      </div>
+      <div class="keypad-row">
+        <button class="key action" data-key="Enter">Enter</button>
+        <button class="key action" data-key="Backspace">⌫</button>
+        <button class="key action" data-key="Clear">Clear</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Kayock Scientific Calculator v1.1.0 - Offline, No Dependencies</p>
+</footer>
 
 <script src="calculator.js"></script>
-<script>
-(function () {
-  'use strict';
-  const $ = id => document.getElementById(id);
-
-  $('evalBtn').addEventListener('click', () => {
-    try {
-      const v = window.calc.evaluate($('expr').value, $('angleMode').value);
-      $('result').value = String(v);
-    } catch (e) {
-      $('result').value = 'Error: ' + e.message;
-    }
-  });
-
-  $('convBtn').addEventListener('click', () => {
-    try {
-      const v = window.calc.convertNumber($('convInput').value, Number($('fromBase').value), Number($('toBase').value));
-      $('convResult').value = v;
-    } catch (e) {
-      $('convResult').value = 'Error: ' + e.message;
-    }
-  });
-
-  $('encBtn').addEventListener('click', () => {
-    try {
-      $('textResult').value = window.calc.convertText($('textInput').value, 'encode').map(b => b.toString(Number($('byteFormat').value)).padStart($('byteFormat').value === '2' ? 8 : $('byteFormat').value === '16' ? 2 : 1, '0')).join(' ');
-    } catch (e) { $('textResult').value = 'Error: ' + e.message; }
-  });
-
-  $('decBtn').addEventListener('click', () => {
-    try {
-      const raw = $('textInput').value.trim();
-      const base = Number($('byteFormat').value);
-      const pattern = base === 16 ? /^[0-9a-fA-F]{2}$/ : base === 2 ? /^[01]{8}$/ : /^\d{1,3}$/;
-      const parts = raw ? raw.split(/\s+/) : [];
-      if (parts.some(p => !pattern.test(p))) throw new Error('Invalid encoded byte');
-      const bytes = parts.map(p => parseInt(p, base));
-      $('textResult').value = window.calc.convertText(bytes, 'decode');
-    } catch (e) { $('textResult').value = 'Error: ' + e.message; }
-  });
-})();
-</script>
+<script src="ui.js"></script>
 </body>
 </html>

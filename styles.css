@@ -1,0 +1,562 @@
+/* Kayock Calculator v1.1.0 - Dark Theme */
+:root {
+  --kayock-bg: #0d1117;
+  --kayock-card-bg: #161b22;
+  --kayock-primary: #58a6ff;
+  --kayock-primary-hover: #3885ff;
+  --kayock-secondary: #7d88a4;
+  --kayock-success: #3fb950;
+  --kayock-warning: #d29922;
+  --kayock-danger: #f85149;
+  --kayock-text: #e6edf3;
+  --kayock-text-muted: #8b949e;
+  --kayock-border: #30363d;
+  --kayock-input-bg: #0d1117;
+  --kayock-input-border: #30363d;
+  --kayock-display: #f6f8fa;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --kayock-bg: #f6f8fa;
+    --kayock-card-bg: #ffffff;
+    --kayock-primary: #0969da;
+    --kayock-primary-hover: #0550ae;
+    --kayock-secondary: #57606a;
+    --kayock-success: #097f4f;
+    --kayock-warning: #db8506;
+    --kayock-danger: #da3633;
+    --kayock-text: #09111a;
+    --kayock-text-muted: #57606a;
+    --kayock-border: #d0d7de;
+    --kayock-input-bg: #ffffff;
+    --kayock-input-border: #d0d7de;
+    --kayock-display: #09111a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Roboto, 'Noto Sans', Ubuntu, Cantarell, 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  background-color: var(--kayock-bg);
+  color: var(--kayock-text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 1rem 0;
+  margin-bottom: 1rem;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--kayock-primary);
+}
+
+header .version {
+  font-size: 0.85rem;
+  color: var(--kayock-text-muted);
+  font-weight: normal;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: 2rem;
+  color: var(--kayock-text-muted);
+  font-size: 0.85rem;
+}
+
+/* Section Styles */
+.section {
+  background-color: var(--kayock-card-bg);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--kayock-border);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.section h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--kayock-primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--kayock-border);
+}
+
+/* Row Styles */
+.row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+/* Display Styles */
+.display {
+  font-family: ui-monospace, 'Fira Code', 'Consolas', 'Liberation Mono', Menlo, monospace;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--kayock-display);
+  background-color: var(--kayock-bg);
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  min-width: 200px;
+  text-align: right;
+  overflow-x: auto;
+}
+
+.display-row {
+  margin-bottom: 1rem;
+}
+
+.output {
+  font-family: ui-monospace, 'Fira Code', 'Consolas', 'Liberation Mono', Menlo, monospace;
+  font-size: 1rem;
+  color: var(--kayock-display);
+  background-color: var(--kayock-card-bg);
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  min-width: 150px;
+  border: 1px solid var(--kayock-border);
+}
+
+/* Input Styles */
+.input {
+  font-family: ui-monospace, 'Fira Code', 'Consolas', 'Liberation Mono', Menlo, monospace;
+  font-size: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--kayock-input-border);
+  border-radius: 4px;
+  background-color: var(--kayock-input-bg);
+  color: var(--kayock-text);
+  min-width: 150px;
+}
+
+.input:focus {
+  outline: 2px solid var(--kayock-primary);
+  outline-offset: 2px;
+}
+
+.input::placeholder {
+  color: var(--kayock-text-muted);
+}
+
+/* Select Styles */
+.select {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--kayock-input-border);
+  border-radius: 4px;
+  background-color: var(--kayock-input-bg);
+  color: var(--kayock-text);
+  cursor: pointer;
+}
+
+.select:focus {
+  outline: 2px solid var(--kayock-primary);
+  outline-offset: 2px;
+}
+
+/* Button Styles */
+.btn-primary, .btn-secondary {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background-color: var(--kayock-primary);
+  color: var(--kayock-bg);
+}
+
+.btn-primary:hover {
+  background-color: var(--kayock-primary-hover);
+}
+
+.btn-primary:focus {
+  outline: 2px solid var(--kayock-primary);
+  outline-offset: 2px;
+}
+
+.btn-secondary {
+  background-color: var(--kayock-secondary);
+  color: var(--kayock-bg);
+}
+
+.btn-secondary:hover {
+  background-color: var(--kayock-primary);
+}
+
+.btn-secondary:focus {
+  outline: 2px solid var(--kayock-primary);
+  outline-offset: 2px;
+}
+
+/* Memory Button Styles */
+.mem-btn {
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--kayock-border);
+  border-radius: 4px;
+  background-color: var(--kayock-card-bg);
+  color: var(--kayock-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mem-btn:hover {
+  background-color: var(--kayock-bg);
+  border-color: var(--kayock-primary);
+}
+
+.mem-btn:focus {
+  outline: 2px solid var(--kayock-primary);
+  outline-offset: 2px;
+}
+
+.mem-btn.active {
+  background-color: var(--kayock-primary);
+  color: var(--kayock-bg);
+  border-color: var(--kayock-primary);
+}
+
+/* Keypad Styles */
+.keypad {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.keypad-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.key {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.75rem;
+  border: 1px solid var(--kayock-border);
+  border-radius: 4px;
+  background-color: var(--kayock-card-bg);
+  color: var(--kayock-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+  min-width: 60px;
+  text-align: center;
+  user-select: none;
+}
+
+.key:hover {
+  background-color: var(--kayock-bg);
+  border-color: var(--kayock-primary);
+}
+
+.key:active {
+  transform: scale(0.97);
+}
+
+.key:focus {
+  outline: 2px solid var(--kayock-primary);
+  outline-offset: 2px;
+}
+
+.key.func {
+  background-color: var(--kayock-primary);
+  color: var(--kayock-bg);
+  font-weight: 600;
+}
+
+.key.func:hover {
+  background-color: var(--kayock-primary-hover);
+}
+
+.key.op {
+  background-color: var(--kayock-warning);
+  color: var(--kayock-bg);
+}
+
+.key.op:hover {
+  background-color: var(--kayock-danger);
+}
+
+.key.action {
+  background-color: var(--kayock-danger);
+  color: var(--kayock-bg);
+  font-weight: 600;
+}
+
+.key.action:hover {
+  background-color: #ff4545;
+}
+
+/* Memory Row */
+.memory-row {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+  justify-content: flex-start;
+}
+
+/* Angle Mode Row */
+.angle-mode-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.angle-mode-row label {
+  font-size: 0.9rem;
+  color: var(--kayock-text-muted);
+}
+
+/* History Row */
+.history-row {
+  margin-top: 0.5rem;
+}
+
+.history {
+  max-height: 120px;
+  overflow-y: auto;
+  background-color: var(--kayock-bg);
+  border: 1px solid var(--kayock-border);
+  border-radius: 4px;
+  padding: 0.5rem;
+  font-family: ui-monospace, 'Fira Code', 'Consolas', 'Liberation Mono', Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--kayock-text);
+}
+
+.history-item {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--kayock-border);
+  display: flex;
+  justify-content: space-between;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-item .history-result {
+  color: var(--kayock-primary);
+}
+
+/* Base Display Section */
+.base-display-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.base-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  background-color: var(--kayock-card-bg);
+  border-radius: 6px;
+  border: 1px solid var(--kayock-border);
+  min-width: 120px;
+}
+
+.base-display label {
+  font-size: 0.75rem;
+  color: var(--kayock-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.base-output {
+  font-family: ui-monospace, 'Fira Code', 'Consolas', 'Liberation Mono', Menlo, monospace;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--kayock-primary);
+  min-width: 80px;
+  text-align: center;
+}
+
+.copy-btn {
+  background: none;
+  border: none;
+  color: var(--kayock-text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0.25rem;
+  margin-left: 0.25rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.base-display:hover .copy-btn {
+  opacity: 1;
+}
+
+.copy-btn:hover {
+  color: var(--kayock-primary);
+}
+
+.copy-btn:focus {
+  outline: 1px solid var(--kayock-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Copy Controls */
+.copy-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.copy-btn-large {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--kayock-border);
+  border-radius: 4px;
+  background-color: var(--kayock-card-bg);
+  color: var(--kayock-text);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.copy-btn-large:hover {
+  background-color: var(--kayock-primary);
+  color: var(--kayock-bg);
+}
+
+.copy-btn-large:focus {
+  outline: 2px solid var(--kayock-primary);
+  outline-offset: 2px;
+}
+
+/* Converter Keys */
+.converter-keys {
+  background-color: var(--kayock-bg);
+  border: 1px solid var(--kayock-border);
+  border-radius: 4px;
+  padding: 0.5rem;
+  font-family: ui-monospace, 'Fira Code', 'Consolas', 'Liberation Mono', Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--kayock-text-muted);
+  margin-top: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  :root {
+    font-size: 14px;
+  }
+
+  .section {
+    padding: 1rem;
+  }
+
+  .section h2 {
+    font-size: 0.95rem;
+  }
+
+  .display {
+    font-size: 1.25rem;
+    min-width: 150px;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .keypad {
+    max-width: 100%;
+  }
+
+  .keypad-row {
+    justify-content: center;
+  }
+
+  .key {
+    min-width: 50px;
+    padding: 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .base-display {
+    min-width: 100px;
+  }
+
+  .base-output {
+    min-width: 60px;
+  }
+}
+
+@media (max-width: 400px) {
+  .key {
+    min-width: 45px;
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .btn-primary, .btn-secondary {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Focus Styles for Accessibility */
+button:focus, input:focus, select:focus {
+  outline: 2px solid var(--kayock-primary);
+  outline-offset: 2px;
+}
+
+/* Scrollbar Styles */
+.history::-webkit-scrollbar {
+  width: 6px;
+}
+
+.history::-webkit-scrollbar-track {
+  background: var(--kayock-border);
+  border-radius: 4px;
+}
+
+.history::-webkit-scrollbar-thumb {
+  background-color: var(--kayock-primary);
+  border-radius: 4px;
+}
+
+.history::-webkit-scrollbar-thumb:hover {
+  background-color: var(--kayock-primary-hover);
+}
