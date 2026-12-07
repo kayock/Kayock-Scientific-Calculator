@@ -575,3 +575,56 @@ button:focus, input:focus, select:focus {
  .keypad-row .key { min-height:48px; font-size:.95rem; padding:.4rem .1rem; }
  .display-row .display { font-size:1.6rem; }
 }
+
+/* 3D Surface Lab */
+.surface-jump { color: var(--kayock-primary); display: inline-block; margin-top: .4rem; }
+.surface-lab { scroll-margin-top: 1rem; }
+.surface-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
+.surface-title h2 { margin: 0; }
+.surface-kicker { font-size: .7rem; color: var(--kayock-primary); letter-spacing: .18em; font-weight: 750; }
+.surface-chip { font-size: .75rem; color: var(--kayock-text-muted); border: 1px solid var(--kayock-border); border-radius: 999px; padding: .24rem .6rem; white-space: nowrap; }
+#surface-form label, .surface-probe label { display: block; font-size: .82rem; font-weight: 650; }
+.surface-sub { color: var(--kayock-text-muted); margin-left: .35rem; font-family: ui-monospace,monospace; }
+.surface-form-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .45rem; margin-top: .25rem; }
+#surface-equation { width: 100%; min-width: 0; font-family: ui-monospace,monospace; }
+.surface-examples, .surface-toolbar, .surface-toolbar div { display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; }
+.surface-examples { margin: .5rem 0 .75rem; }
+.surface-examples button, .surface-toolbar button, .surface-probe button {
+  color: var(--kayock-text); background: var(--kayock-input-bg); border: 1px solid var(--kayock-border);
+  border-radius: .45rem; padding: .38rem .58rem; font: inherit; font-size: .82rem; cursor: pointer;
+}
+.surface-examples button:hover, .surface-toolbar button:hover, .surface-probe button:hover { border-color: var(--kayock-primary); }
+.surface-toolbar button:disabled { opacity: .5; cursor: default; }
+.surface-domain { display: grid; gap: .42rem; grid-template-columns: repeat(6,minmax(0,1fr)); }
+.surface-domain .input, .surface-domain .select { width: 100%; min-width: 0; margin-top: .15rem; box-sizing: border-box; padding: .4rem .45rem; }
+.surface-status { min-height: 1.4rem; margin: .58rem 0; font-size: .86rem; color: var(--kayock-text-muted); }
+.surface-status[data-error] { color: var(--kayock-danger); }
+.surface-toolbar { justify-content: space-between; margin-bottom: .55rem; font-size: .82rem; }
+.surface-toolbar label { margin-left: .28rem; }
+#surface-canvas { display: block; width: 100%; height: auto; aspect-ratio: 960 / 660; border: 1px solid var(--kayock-border); border-radius: .65rem; background: #081320; touch-action: none; cursor: grab; }
+#surface-canvas:active { cursor: grabbing; }
+#surface-canvas:focus-visible { outline: 2px solid var(--kayock-primary); outline-offset: 2px; }
+.surface-tip { color: var(--kayock-text-muted); font-size: .77rem; margin: .5rem 0; }
+.surface-probe { border-top: 1px solid var(--kayock-border); margin-top: .8rem; padding-top: .55rem; }
+#surface-probe-form { display: flex; align-items: end; flex-wrap: wrap; gap: .4rem; margin-bottom: .45rem; }
+#surface-probe-form .input { display: block; width: 8rem; min-width: 0; padding: .36rem .42rem; }
+#surface-probe-result { display: block; font-family: ui-monospace,monospace; color: var(--kayock-text); overflow-wrap: anywhere; }
+@media(max-width: 640px) { .surface-domain { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media(max-width: 410px) { .surface-chip { display: none; } #surface-probe-form .input { width: 6.5rem; } }
+
+/* Layered 2D graphs */
+.graph-jumps { display: flex; justify-content: center; gap: .55rem 1.1rem; flex-wrap: wrap; padding-inline: .7rem; }
+.layer-equations { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; margin-bottom: .75rem; }
+.layer-equation { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .5rem; align-items: center; }
+.layer-letter { display: inline-block; min-width: 1.55rem; color: #081320; background: var(--layer-ink); border-radius: .35rem; text-align: center; font-weight: 750; line-height: 1.65; }
+.layer-equation .input { min-width: 0; width: 100%; font-family: ui-monospace,monospace; }
+.layer-equation input[type=checkbox] { accent-color: var(--layer-ink); margin-right: .28rem; }
+.layer-domain { align-items: end; }
+#layer-form label { font-weight: 650; font-size: .82rem; }
+#layer-canvas { display: block; width: 100%; height: auto; aspect-ratio: 960/490; border: 1px solid var(--kayock-border); border-radius: .65rem; background: #081320; touch-action: none; cursor: crosshair; }
+#layer-canvas:active { cursor: grabbing; }
+#layer-canvas:focus-visible { outline: 2px solid var(--kayock-primary); outline-offset: 2px; }
+.layer-roots { display: flex; gap: .4rem; flex-wrap: wrap; margin: .5rem 0; }
+.layer-roots button[aria-pressed=true] { border-color: var(--kayock-primary); color: var(--kayock-primary); }
+#layer-inspect { font-family: ui-monospace,monospace; font-size: .9rem; overflow-wrap: anywhere; }
+@media(max-width: 540px) { .layer-equations { grid-template-columns: minmax(0,1fr); } }

@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Kayock Calculator v1.1.1</title>
+<title>Kayock Calculator v1.3.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header>
-  <h1>Kayock Calculator <span class="version">v1.1.1</span></h1>
+  <h1>Kayock Calculator <span class="version">v1.3.0</span></h1>
+  <nav class="graph-jumps" aria-label="Graph tools"><a class="surface-jump" href="#layer-lab">Open Layered 2D Graphs ↓</a><a class="surface-jump" href="#surface-lab">Open 3D Surface Lab ↓</a></nav>
 </header>
 
 <main>
@@ -128,6 +129,98 @@
     </div>
   </section>
 
+  <section id="layer-lab" class="section surface-lab" aria-labelledby="layer-title">
+    <div class="surface-title">
+      <div><p class="surface-kicker">KAYOCK / GRAPHING</p><h2 id="layer-title">Layered 2D Graphs</h2></div>
+      <span class="surface-chip">Compare up to 4 equations</span>
+    </div>
+    <form id="layer-form">
+      <div id="layer-equations" class="layer-equations"></div>
+      <div class="surface-domain layer-domain">
+        <label>x min <input class="input" id="layer-xmin" type="number" value="-5" step="any" required></label>
+        <label>x max <input class="input" id="layer-xmax" type="number" value="5" step="any" required></label>
+        <label>y min <input class="input" id="layer-ymin" type="number" value="-4" step="any" required></label>
+        <label>y max <input class="input" id="layer-ymax" type="number" value="8" step="any" required></label>
+        <label>Angles <select class="select" id="layer-mode"><option value="rad">Radians</option><option value="deg">Degrees</option></select></label>
+        <button type="submit" class="btn-primary" id="layer-plot">Plot layers</button>
+      </div>
+    </form>
+    <div class="surface-examples" aria-label="2D examples">
+      <button type="button" data-layer-example="cross">Parabola vs line</button>
+      <button type="button" data-layer-example="wave">Sine vs cosine</button>
+      <button type="button" data-layer-example="gap">Pole vs zero</button>
+    </div>
+    <p id="layer-status" class="surface-status" role="status"></p>
+    <div class="surface-toolbar" aria-label="2D graph view">
+      <div>
+        <button type="button" id="layer-reset">Reset axes</button>
+        <button type="button" id="layer-out" aria-label="Zoom out 2D graph">−</button>
+        <button type="button" id="layer-in" aria-label="Zoom in 2D graph">+</button>
+      </div>
+      <span class="surface-tip">Click a numbered dot or a result to inspect it.</span>
+    </div>
+    <canvas id="layer-canvas" width="960" height="490" tabindex="0" aria-label="2D layer plot. Drag or use arrow keys to pan; click a numbered crossing to inspect it." aria-describedby="layer-tip">Use the crossing list below to inspect graph results.</canvas>
+    <p id="layer-tip" class="surface-tip">Drag or use arrow keys to pan. Use ± to zoom. Scroll outside the plot on touchscreens.</p>
+    <div class="surface-probe">
+      <h3>Crossing inspector</h3>
+      <div id="layer-roots" class="layer-roots" aria-label="Detected crossings"></div>
+      <output id="layer-inspect" aria-live="polite">Choose a crossing.</output>
+    </div>
+    <p class="surface-tip">Dots are numerically checked crossings in view, not a proof that every crossing was found. Tangencies can be missed. Undefined points and suspected jumps leave gaps.</p>
+  </section>
+
+  <section id="surface-lab" class="section surface-lab" aria-labelledby="surface-title">
+    <div class="surface-title">
+      <div><p class="surface-kicker">KAYOCK / GRAPHING</p><h2 id="surface-title">3D Surface Lab</h2></div>
+      <span class="surface-chip">Offline · no libraries</span>
+    </div>
+    <form id="surface-form">
+      <label for="surface-equation">Equation <span class="surface-sub">z = f(x, y)</span></label>
+      <div class="surface-form-row">
+        <input class="input" id="surface-equation" type="text" value="sin(x) * cos(y)" maxlength="160" required autocomplete="off" spellcheck="false">
+        <button class="btn-primary" id="surface-draw" type="submit">Plot surface</button>
+      </div>
+      <div class="surface-examples" aria-label="Example equations">
+        <button type="button" data-surface-example="sin(x) * cos(y)">Waves</button>
+        <button type="button" data-surface-example="(x^2 - y^2) / 5">Saddle</button>
+        <button type="button" data-surface-example="e^(-(x^2 + y^2) / 6)">Gaussian</button>
+        <button type="button" data-surface-example="1 / (x - 0.137)">Pole</button>
+      </div>
+      <div class="surface-domain">
+        <label>x min <input class="input" id="surface-xmin" type="number" value="-5" step="any" required></label>
+        <label>x max <input class="input" id="surface-xmax" type="number" value="5" step="any" required></label>
+        <label>y min <input class="input" id="surface-ymin" type="number" value="-5" step="any" required></label>
+        <label>y max <input class="input" id="surface-ymax" type="number" value="5" step="any" required></label>
+        <label>Mesh <select class="select" id="surface-steps"><option value="24">24 × 24</option><option value="40" selected>40 × 40</option><option value="64">64 × 64</option></select></label>
+        <label>Angles <select class="select" id="surface-mode"><option value="rad">Radians</option><option value="deg">Degrees</option></select></label>
+      </div>
+    </form>
+    <p id="surface-status" class="surface-status" role="status"></p>
+    <div class="surface-toolbar" aria-label="View and export controls">
+      <div>
+        <button type="button" id="surface-reset">Reset view</button>
+        <button type="button" id="surface-zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="surface-zoom-in" aria-label="Zoom in">+</button>
+        <label><input type="checkbox" id="surface-wire"> Show mesh</label>
+      </div>
+      <div>
+        <button type="button" id="surface-svg">Export SVG</button>
+        <button type="button" id="surface-png">Export PNG</button>
+      </div>
+    </div>
+    <canvas id="surface-canvas" width="960" height="660" tabindex="0" aria-label="3D surface. Drag or use arrow keys to rotate; click or tap a point to probe it." aria-describedby="surface-tip">Use the coordinate probe below if your browser cannot draw the plot.</canvas>
+    <p class="surface-tip" id="surface-tip">Drag to rotate, scroll or use ± to zoom, and click a face to probe it. Arrow keys rotate when the plot is focused. On touchscreens, scroll outside the plot.</p>
+    <div class="surface-probe">
+      <form id="surface-probe-form">
+        <label>Probe x <input class="input" id="surface-probe-x" type="number" value="0" step="any" required></label>
+        <label>Probe y <input class="input" id="surface-probe-y" type="number" value="0" step="any" required></label>
+        <button type="submit" id="surface-probe-button">Evaluate point</button>
+      </form>
+      <output id="surface-probe-result" aria-live="polite">Select a point on the mesh or enter coordinates.</output>
+    </div>
+    <p class="surface-tip">The range is sampled, not a proof of extrema. Invalid values and suspected jumps leave gaps; a finite mesh can still miss features. The three axes use independent scales.</p>
+  </section>
+
   <!-- Programmer Converter Section -->
   <section id="conv" class="section">
     <h2>Programmer Converter</h2>
@@ -189,10 +282,14 @@
 </main>
 
 <footer>
-  <p>Kayock Scientific Calculator v1.1.1 - Offline, No Dependencies</p>
+  <p>Kayock Scientific Calculator v1.3.0 - Offline, No Dependencies</p>
 </footer>
 
 <script src="calculator.js"></script>
 <script src="ui.js"></script>
+<script src="surface.js"></script>
+<script src="surface-ui.js"></script>
+<script src="layers.js"></script>
+<script src="layers-ui.js"></script>
 </body>
 </html>

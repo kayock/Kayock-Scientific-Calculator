@@ -18,7 +18,7 @@ function powOp(b, e) {
   return Math.pow(b, e);
 }
 
-function parseExpr(src, mode) {
+function parseExpr(src, mode, graph = false) {
   let i = 0;
   const s = src;
   const n = s.length;
@@ -71,6 +71,7 @@ function parseExpr(src, mode) {
         i++;
         return { fn: name, args };
       }
+      if (graph && (name === 'x' || name === 'y')) return { variable: name };
       if (name === 'pi') return Math.PI;
       if (name === 'e') return Math.E;
       if (name === 'Infinity') return Infinity;
@@ -125,17 +126,36 @@ function parseExpr(src, mode) {
   return node;
 }
 
-function evalNode(node, mode) {
+// Denominator factors can cross zero without changing the product's sign.
+function trackFactors(node, mode, graph) {
+  if (node.op === '*') {
+    trackFactors(node.l, mode, graph);
+    trackFactors(node.r, mode, graph);
+  } else if (node.op === '^') {
+    trackFactors(node.l, mode, graph);
+  } else {
+    graph.regions.push(Math.sign(evalNode(node, mode, {x:graph.x, y:graph.y, regions:[]})));
+  }
+}
+function evalNode(node, mode, graph) {
   if (typeof node === 'number') return node;
+  if (node.variable) return graph[node.variable];
   if (typeof node === 'object' && node.v !== undefined) return node.v;
-  if (node.op === 'unary') return (node.sign === '-' ? -1 : 1) * evalNode(node.arg, mode);
+  if (node.op === 'unary') return (node.sign === '-' ? -1 : 1) * evalNode(node.arg, mode, graph);
   if (node.fn) {
     if (node.args.length !== 1) throw new Error('expected one argument');
-    const a = node.args.map(x => evalNode(x, mode));
+    const a = node.args.map(x => evalNode(x, mode, graph));
     switch (node.fn) {
       case 'sin': return Math.sin(toRad(a[0], mode));
       case 'cos': return Math.cos(toRad(a[0], mode));
-      case 'tan': return Math.tan(toRad(a[0], mode));
+      case 'tan': {
+        const angle = toRad(a[0], mode);
+        if (graph) {
+          if (Math.abs(Math.cos(angle)) < 1e-12) throw new Error('tangent pole');
+          graph.regions.push(Math.floor(angle / Math.PI + 0.5));
+        }
+        return Math.tan(angle);
+      }
       case 'asin': return fromRad(Math.asin(a[0]), mode);
       case 'acos': return fromRad(Math.acos(a[0]), mode);
       case 'atan': return fromRad(Math.atan(a[0]), mode);
@@ -146,8 +166,8 @@ function evalNode(node, mode) {
       default: throw new Error('unknown fn: ' + node.fn);
     }
   }
-  const l = evalNode(node.l, mode);
-  const r = evalNode(node.r, mode);
+  const l = evalNode(node.l, mode, graph);
+  const r = evalNode(node.r, mode, graph);
   switch (node.op) {
     case '+': return l + r;
     case '-': return l - r;
@@ -155,11 +175,23 @@ function evalNode(node, mode) {
     case '/': 
       if (r === 0) throw new Error('divide by zero');
       if (!Number.isFinite(l) || !Number.isFinite(r)) throw new Error('non-finite division');
+      if (graph) {
+        graph.regions.push(Math.sign(r));
+        if (node.r.op === '*' || node.r.op === '^') trackFactors(node.r, mode, graph);
+      }
       return l / r;
     case '%': 
       if (r === 0) throw new Error('divide by zero');
+      if (graph) graph.regions.push(Math.sign(r), Math.trunc(l / r));
       return l % r;
-    case '^': return powOp(l, r);
+    case '^':
+      if (graph && r < 0 && (typeof node.r === 'number' || (node.r.op === 'unary' && typeof node.r.arg === 'number'))) {
+        // A negative power is a reciprocal. Give each side of a zero a
+        // distinct region even for an even exponent.
+        graph.regions.push(Math.sign(l));
+        if (node.l.op === '*' || node.l.op === '^') trackFactors(node.l, mode, graph);
+      }
+      return powOp(l, r);
   }
   throw new Error('bad node');
 }
@@ -170,6 +202,39 @@ function evaluate(src, mode) {
   const result = evalNode(node, mode);
   if (!Number.isFinite(result)) throw new Error('non-finite result');
   return clean(result);
+}
+
+// Parse once for a plot. Sampling uses the same calculator grammar, not JavaScript.
+function compileSurface(source, mode = 'rad', variables = ['x','y']) {
+  if (typeof source !== 'string' || !source.trim() || source.length > 160)
+    throw new Error('Enter an expression of 1–160 characters.');
+  if (mode !== 'rad' && mode !== 'deg') throw new Error('Invalid angle mode.');
+  const ast = parseExpr(source.trim().replace(/π/g, 'pi').replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/'), mode, true);
+  const functions = new Set(['sin','cos','tan','asin','acos','atan','sqrt','ln','log','abs']);
+  function validate(node) {
+    if (typeof node === 'number') return;
+    if (node.variable) {
+      if (!variables.includes(node.variable)) throw new Error('Use x as the only variable in 2D.');
+      return;
+    }
+    if (node.fn) {
+      if (!functions.has(node.fn)) throw new Error('unknown fn: ' + node.fn);
+      if (node.args.length !== 1) throw new Error('expected one argument');
+      validate(node.args[0]);
+    } else if (node.op === 'unary') validate(node.arg);
+    else { validate(node.l); validate(node.r); }
+  }
+  validate(ast);
+  return (x, y) => {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const graph = {x, y, regions: []};
+    try {
+      const z = evalNode(ast, mode, graph);
+      return Number.isFinite(z) ? {z, region: graph.regions.join(',')} : null;
+    } catch {
+      return null; // Undefined only at this coordinate.
+    }
+  };
 }
 
 function toBase(value, base) {
@@ -247,6 +312,7 @@ function convertText(text, direction) {
 }(typeof self !== 'undefined' ? self : this, function () {
   return {
     evaluate,
+    compileSurface,
     toBase,
     fromBase,
     utf8Encode,

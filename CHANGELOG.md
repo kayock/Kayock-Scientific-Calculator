@@ -1,6 +1,21 @@
 # Changelog
 
-Versions below are the qualified snapshots kept from Ubuntu Station. Commit dates are the dates those snapshots were imported for publication. They are not reconstructed development timestamps.
+## v1.3.0
+
+- Added four independently toggled Cartesian graph layers, axis bounds, pan and zoom.
+- Added numbered crossings and an inspector that shows each function's value.
+- Checks both functions before marking a crossing and breaks paths at detected poles.
+- Preserves the 3D Surface Lab, ordinary calculator, base conversion, and UTF-8 tools.
+
+## v1.2.0
+
+- Added the offline 3D Surface Lab with rotation, zoom, point probes, and
+  self-contained SVG/PNG exports with equation, bounds and axis labels.
+- Samples the interior of mesh cells and leaves gaps at undefined values and
+  detected discontinuities. Sampled ranges are not global extrema.
+- Preserves the calculator, programmer tools, and UTF-8 converter.
+
+The v1.1.x and older entries below are the qualified snapshots kept from Ubuntu Station.
 
 ## v1.1.1
 
