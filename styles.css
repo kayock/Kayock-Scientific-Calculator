@@ -1,4 +1,4 @@
-/* Kayock Calculator v1.1.0 - Dark Theme */
+/* Kayock Calculator v1.1.1 - Dark Theme */
 :root {
   --kayock-bg: #0d1117;
   --kayock-card-bg: #161b22;
@@ -559,4 +559,19 @@ button:focus, input:focus, select:focus {
 
 .history::-webkit-scrollbar-thumb:hover {
   background-color: var(--kayock-primary-hover);
+}
+/* Integrated scientific keypad */
+.integrated-keypad { margin: 0 0 1.25rem; }
+.display-row .display { display:block; width:100%; min-width:0; font-size:2rem; padding:1rem; }
+.keypad { gap:.65rem; }
+.keypad-row { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.65rem; }
+.keypad-row .key { min-width:0; min-height:56px; padding:.65rem .2rem; font-size:1.1rem; }
+.memory-row { flex-wrap:wrap; gap:.5rem; }
+.mem-btn { min-height:44px; }
+.input-row { display:flex; flex-wrap:wrap; gap:.5rem; margin:.75rem 0; }
+.input-row .input { flex:1 1 200px; min-width:0; max-width:100%; }
+@media(max-width:600px) {
+ .keypad-row { gap:.3rem; }
+ .keypad-row .key { min-height:48px; font-size:.95rem; padding:.4rem .1rem; }
+ .display-row .display { font-size:1.6rem; }
 }

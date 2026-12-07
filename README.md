@@ -1,115 +1,75 @@
-# Kayock Calculator v1.1.0
+# Kayock Scientific Calculator
 
-Offline Scientific / Programmer Calculator
+Offline scientific calculator with programmer utilities, exact integer base conversion, and UTF-8 encoding and decoding.
+
+**Current release: v1.1.1**
+
+Project owner: Eric Z Fox (Kayock).
 
 ## Features
 
-### Scientific Calculator
-- Scientific calculator with trigonometric functions (sin, cos, tan, asin, acos, atan)
-- Angle mode support: radians (default) and degrees
-- Logarithmic functions: ln, log
-- Exponentiation with correct right-associativity
-- Modulo operator
-- Parentheses for grouping
-- Scientific notation (e.g., 1e2, 1.5e-3)
-- Constants: pi, e
-- Square root (sqrt) and absolute value (abs)
-- Memory functions: M+, M-, MR, MC
-- Calculation history
+- Scientific expressions with `+`, `-`, `*`, `/`, `^`, modulo, and parentheses
+- Trigonometry: `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, in radians or degrees
+- `ln`, `log`, `sqrt`, `abs`, `pi`, and `e`
+- Right-associative powers and scientific notation such as `1e2` and `1.5e-3`
+- Memory (`M+`, `M-`, `MR`, `MC`) and a calculation history
+- Simultaneous binary, octal, decimal, and hexadecimal display
+- Exact integer conversion through `BigInt`, including large signed values
+- UTF-8 encode and decode in hexadecimal, binary, or decimal bytes
+- Dark Kayock theme with a light-mode option, a responsive keypad, and keyboard use
+- No install step and no network libraries
 
-### Number System Conversion
-- Base conversion between binary, octal, decimal, and hexadecimal
-- Supports BigInt precision for large numbers
-- Simultaneous display of all four number bases
+## Installation
 
-### UTF-8 Text Encoding/Decoding
-- Encode text to UTF-8 bytes
-- Decode UTF-8 bytes to text
-- Byte format support: hexadecimal, binary, decimal
-- Copy controls for easy data transfer
-
-### User Interface
-- Dark Kayock branding with light mode support
-- Responsive design for all screen sizes
-- Accessible keypad with keyboard navigation
-- Editable expression input with history
-- Copy-to-clipboard functionality
-- No external dependencies or CDNs
-
-## API
-
-### evaluate(src, mode)
-Evaluate a mathematical expression.
-- `src`: string expression
-- `mode`: 'rad' or 'deg' (default: 'rad')
-
-### toBase(value, base)
-Convert a number to a string in the given base (2-36).
-- Supports BigInt for precision with large integers
-
-### fromBase(str, base)
-Convert a string in the given base (2-36) to a number.
-- Returns BigInt for values outside safe integer range
-
-### utf8Encode(str)
-Encode a string to UTF-8 bytes array.
-
-### utf8Decode(bytes)
-Decode UTF-8 bytes array to a string.
-
-### convertNumber(value, fromBase, toBase)
-Convert a number between bases.
-
-### convertText(text, direction)
-Convert text to/from UTF-8 bytes. Direction: 'encode' or 'decode'.
-
-## Running Tests
+Clone or download this repository and open `index.html` in a current desktop or mobile browser. The page is self-contained: it does not call a server and it does not load a CDN.
 
 ```bash
-node --test test_calculator.js
+git clone https://github.com/kayock/Kayock-Scientific-Calculator.git
 ```
 
-## Browser Usage
+Then open `index.html`.
 
-Include `calculator.js`, `styles.css`, and `ui.js`:
+## Usage
 
-```html
-<script src="calculator.js"></script>
-<script src="ui.js"></script>
+1. Type an expression such as `sin(pi/2) + 2^3`, or build it with the keypad.
+2. Choose **Radians** or **Degrees**, then press **Evaluate** or Enter.
+3. The result is shown at the top and, when it is an integer, in binary, octal, decimal, and hexadecimal. Use the copy buttons to copy a base.
+4. **Programmer Converter** converts a value between bases 2, 8, 10, and 16. A leading `-` is accepted for signed integers.
+5. **UTF-8 Text Encoder/Decoder** encodes text to bytes or decodes bytes back to text. Choose Hex, Binary, or Decimal first.
+6. `MC`, `MR`, `M+`, and `M-` operate on the calculator memory. History stays on the page until you clear the expression.
+
+The calculation engine is `calculator.js`. `ui.js` connects that engine to the page.
+
+## Testing
+
+Tests use the Node.js built-in test runner. No extra packages are required.
+
+```bash
+node --test test_calculator.js test_ui.js
 ```
 
-The calculator automatically initializes when the DOM is ready.
+The v1.1.1 source in this repository was re-run with that command: 81 tests passed and 0 failed. `calculator.js` is byte-for-byte the same engine shipped in v1.0.0 and v1.1.0.
 
-## File Structure
+## Version history
 
-```
-├── calculator.js      # Core calculation engine
-├── test_calculator.js # Node.js test suite
-├── index.html         # Main HTML interface
-├── styles.css         # Dark/light theme styles
-├── ui.js              # UI functionality and event handlers
-└── README.md          # This file
-```
+See [CHANGELOG.md](CHANGELOG.md).
 
-## Version History
+## Credits
 
-### v1.1.0
-- Added dark Kayock branding with light mode support
-- Added responsive accessible keypad
-- Added memory functions (M+/M-/MR/MC)
-- Added calculation history
-- Added simultaneous binary/octal/decimal/hex displays with BigInt precision
-- Added UTF-8 encode/decode with hex/binary/decimal formats
-- Added copy-to-clipboard controls
-- Added editable expression input
-- Added no external dependencies
+Eric Z Fox (Kayock) is the project owner.
 
-### v1.0.0
-- Initial release
-- Scientific and programmer calculator functionality
-- Base conversion
-- UTF-8 encoding/decoding
+Development was collaborative. Contributions came from Samwise, Autonomous Loop Studio, the participating AI agents, Codex, and Cursor. Autonomous Loop Studio is Bryce's project.
 
 ## License
 
-MIT License
+The v1.1.0 and v1.1.1 source notes name the MIT License. This repository does not add a separate `LICENSE` file; that choice is left to the project owner.
+
+## Screenshots
+
+Desktop:
+
+![Kayock Scientific Calculator on a desktop browser](screenshots/desktop.png)
+
+A narrow mobile layout:
+
+![Kayock Scientific Calculator on a narrow screen](screenshots/mobile.png)

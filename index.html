@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Kayock Calculator v1.1.0</title>
+<title>Kayock Calculator v1.1.1</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header>
-  <h1>Kayock Calculator <span class="version">v1.1.0</span></h1>
+  <h1>Kayock Calculator <span class="version">v1.1.1</span></h1>
 </header>
 
 <main>
@@ -20,6 +20,62 @@
       <output id="result" class="display" aria-label="Calculator result">0</output>
     </div>
     
+  <!-- Keypad Section -->
+  <div id="keypad" class="integrated-keypad">
+    
+    <div class="keypad" role="group" aria-label="Calculator keypad">
+      <div class="keypad-row">
+        <button class="key func" data-key="sin">sin</button>
+        <button class="key func" data-key="cos">cos</button>
+        <button class="key func" data-key="tan">tan</button>
+        <button class="key func" data-key="asin">asin</button>
+        <button class="key func" data-key="acos">acos</button>
+        <button class="key func" data-key="atan">atan</button>
+      </div>
+      <div class="keypad-row">
+        <button class="key func" data-key="sqrt">√</button>
+        <button class="key func" data-key="ln">ln</button>
+        <button class="key func" data-key="log">log</button>
+        <button class="key func" data-key="abs">abs</button>
+        <button class="key" data-key="(">(</button>
+        <button class="key" data-key=")">)</button>
+      </div>
+      <div class="keypad-row">
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key op" data-key="/">÷</button>
+        <button class="key func" data-key="pi">π</button>
+      </div>
+      <div class="keypad-row">
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key op" data-key="*">×</button>
+        <button class="key" data-key="e">e</button>
+      </div>
+      <div class="keypad-row">
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key op" data-key="-">−</button>
+        <button class="key func" data-key="x2">x²</button>
+      </div>
+      <div class="keypad-row">
+        <button class="key" data-key="0">0</button>
+        <button class="key" data-key=".">.</button>
+        <button class="key op" data-key="+">+</button>
+        <button class="key op" data-key="^">^</button>
+        <button class="key func" data-key="1/x">1/x</button>
+      </div>
+      <div class="keypad-row">
+        <button class="key action" data-key="Enter">Enter</button>
+        <button class="key action" data-key="Backspace">⌫</button>
+        <button class="key action" data-key="Clear">Clear</button>
+      </div>
+    </div>
+  </div>
+
     <div class="memory-row">
       <button id="mcBtn" class="mem-btn" aria-label="Memory Clear">MC</button>
       <button id="mrBtn" class="mem-btn" aria-label="Memory Recall">MR</button>
@@ -129,65 +185,11 @@
     </div>
   </section>
 
-  <!-- Keypad Section -->
-  <section id="keypad" class="section">
-    <h2>Keypad</h2>
-    <div class="keypad" role="group" aria-label="Calculator keypad">
-      <div class="keypad-row">
-        <button class="key func" data-key="sin">sin</button>
-        <button class="key func" data-key="cos">cos</button>
-        <button class="key func" data-key="tan">tan</button>
-        <button class="key func" data-key="asin">asin</button>
-        <button class="key func" data-key="acos">acos</button>
-        <button class="key func" data-key="atan">atan</button>
-      </div>
-      <div class="keypad-row">
-        <button class="key func" data-key="sqrt">√</button>
-        <button class="key func" data-key="ln">ln</button>
-        <button class="key func" data-key="log">log</button>
-        <button class="key func" data-key="abs">abs</button>
-        <button class="key" data-key="(">(</button>
-        <button class="key" data-key=")">(</button>
-      </div>
-      <div class="keypad-row">
-        <button class="key" data-key="7">7</button>
-        <button class="key" data-key="8">8</button>
-        <button class="key" data-key="9">9</button>
-        <button class="key op" data-key="/">÷</button>
-        <button class="key func" data-key="pi">π</button>
-      </div>
-      <div class="keypad-row">
-        <button class="key" data-key="4">4</button>
-        <button class="key" data-key="5">5</button>
-        <button class="key" data-key="6">6</button>
-        <button class="key op" data-key="*">×</button>
-        <button class="key" data-key="e">e</button>
-      </div>
-      <div class="keypad-row">
-        <button class="key" data-key="1">1</button>
-        <button class="key" data-key="2">2</button>
-        <button class="key" data-key="3">3</button>
-        <button class="key op" data-key="-">−</button>
-        <button class="key func" data-key="x2">x²</button>
-      </div>
-      <div class="keypad-row">
-        <button class="key" data-key="0">0</button>
-        <button class="key" data-key=".">.</button>
-        <button class="key op" data-key="+">+</button>
-        <button class="key op" data-key="^">^</button>
-        <button class="key func" data-key="1/x">1/x</button>
-      </div>
-      <div class="keypad-row">
-        <button class="key action" data-key="Enter">Enter</button>
-        <button class="key action" data-key="Backspace">⌫</button>
-        <button class="key action" data-key="Clear">Clear</button>
-      </div>
-    </div>
-  </section>
+
 </main>
 
 <footer>
-  <p>Kayock Scientific Calculator v1.1.0 - Offline, No Dependencies</p>
+  <p>Kayock Scientific Calculator v1.1.1 - Offline, No Dependencies</p>
 </footer>
 
 <script src="calculator.js"></script>
