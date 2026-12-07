@@ -62,7 +62,7 @@ Development was collaborative. Contributions came from Samwise, Autonomous Loop 
 
 ## License
 
-The v1.1.0 and v1.1.1 source notes name the MIT License. This repository does not add a separate `LICENSE` file; that choice is left to the project owner.
+Distributed under the [MIT License](LICENSE).
 
 ## Screenshots
 
